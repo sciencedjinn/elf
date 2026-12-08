@@ -5,17 +5,18 @@ info     = elf_info_collect(thisFolder, ext);   % this contains EXIF information
 brackets = elf_hdr_brackets(info, verbose);
 scenesFolderName = fullfile(thisFolder, para.fh.Paths.scenefolder);
 
+fileValid = zeros(size(brackets, 1), 1); % pre-allocate; is 1/2 if this file has a corresponding older/younger file from previous step
+fileDates = zeros(size(brackets, 1), 1); % pre-allocate
+fileNames = cell(size(brackets, 1), 1); % pre-allocate
+
 if ~exist(scenesFolderName, 'file')
     sceneFilesStatus = 'nofolder';
 else
     fileInfo  = elf_io_dir(fullfile(scenesFolderName, 'scene*.mat'));  % read folder content and exclude invalid names (e.g. '$RECYCLE.BIN' and anything starting with .)
     foundFileDates = [fileInfo.datenum];
     foundFileNames = {fileInfo.name};
-    fileValid = zeros(length(brackets), 1); % pre-allocate; is 1/2 if this file has a corresponding older/younger file from previous step
-    fileDates = zeros(length(brackets), 1); % pre-allocate
-    fileNames = cell(length(brackets), 1); % pre-allocate
 
-    for j = 1:length(brackets)
+    for j = 1:size(brackets, 1)
         % find the oldest image file in this bracket
         imDates = fileDates_prev(brackets(j, 1):brackets(j, 2));
 

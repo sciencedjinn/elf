@@ -173,7 +173,7 @@ while i <= length(datasets)
     lastFileDates = sceneFileDates{i};
     switch sceneFileStatus{i}
         case {'nofolder', 'none', 'some'}
-            modFileStatus{i, :} = 'na';
+            modFileStatus(i, :) = {'na'};
             status.Text{i, 3+length(para.modules)-j} = "Prerequisite steps are unresolved";
         case {'allbutolder', 'all'}
             for j = length(para.modules):-1:1
