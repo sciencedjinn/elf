@@ -35,7 +35,7 @@ function elf_plot_info(h, infoSum, name, nScenes, p)
             set(h.ahTitle, 'Color', 'none')
         else
             % in Matlab 2025a and later, functionality has been severely reduced and we have to use an image instead
-            elfText = imread("static\ELF figure title.tif");
+            elfText = imread(fullfile("static", "ELF figure title.tif"));
             imagesc(h.ahTitle, elfText)
             colormap(h.ahTitle, "gray")
             axis(h.ahTitle, 'image')
